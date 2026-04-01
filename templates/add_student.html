@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="max-w-md mx-auto my-10 p-6 bg-white shadow-xl rounded-xl">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Add New Student</h1>
+
+        {% if error %}
+            <!-- Displays the Roll Number IntegrityError message -->
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4 font-medium" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+        
+        <form method="POST" class="space-y-4">
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Name:</label>
+                <input type="text" id="name" name="name" required
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <div>
+                <label for="roll_number" class="block text-sm font-medium text-gray-700">Roll Number:</label>
+                <input type="text" id="roll_number" name="roll_number" required
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <div>
+                <label for="department" class="block text-sm font-medium text-gray-700">Department:</label>
+                <input type="text" id="department" name="department" required
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            
+            <button type="submit"
+                    class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                Add Student
+            </button>
+        </form>
+
+        <p class="mt-6 text-center">
+            <a href="{{ url_for('list_students') }}" class="text-indigo-600 hover:text-indigo-800 font-medium transition duration-150 ease-in-out">
+                View All Students →
+            </a>
+        </p>
+    </div>
+</body>
+</html>
